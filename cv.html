@@ -2,40 +2,56 @@
 <html lang="es"><head><meta charset="UTF-8"><title>CV Lautaro Palombo</title>
 <style>
 @font-face{font-family:A;src:url(assets/fonts/atkinson.woff2);font-weight:200 800}
-@page{size:A4;margin:14mm 16mm}
+@page{size:A4;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font:10.2pt/1.42 A,sans-serif;color:#0f1c33}
-h1{font-size:26pt;line-height:1.05;color:#1d43c9}
-h2{font-size:12.5pt;color:#1d43c9;border-bottom:1.5pt solid #c5d0ea;padding-bottom:2pt;margin:12pt 0 6pt}
-h3{font-size:10.5pt;margin-top:6pt}
+html,body{width:210mm;height:297mm}
+body{font:13.5pt/1.45 A,sans-serif;color:#0f1c33;display:flex;flex-direction:column}
 a{color:inherit;text-decoration:none}
-p+p{margin-top:2pt}
+header{background:#0a1026;color:#fff;padding:16mm 16mm 14mm;display:flex;gap:10mm;align-items:center}
+header img{width:44mm;height:44mm;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1.2mm solid #9fd3ff;flex:none}
+h1{font-size:34pt;line-height:1.02;letter-spacing:-.02em}
+.role{font-size:15pt;color:#9fd3ff;font-weight:700;margin:2mm 0 4mm}
+.contact{font-size:12pt;line-height:1.55;color:#dbe4ff}
+main{flex:1;padding:12mm 16mm 0;display:flex;flex-direction:column;gap:9mm}
+.stat{display:flex;align-items:center;gap:8mm}
+.stat b{font-size:68pt;line-height:.9;color:#1d43c9;letter-spacing:-.03em}
+.stat span{font-size:18pt;line-height:1.2;font-weight:700}
+.stat small{display:block;font-size:12pt;font-weight:400;color:#4a5772;margin-top:1mm}
+h2{font-size:12pt;color:#1d43c9;margin-bottom:3mm}
+.areas{display:flex;flex-wrap:wrap;gap:3mm}
+.areas span{font-size:14pt;font-weight:700;padding:2mm 5mm;border:.5mm solid #1d43c9;border-radius:8mm}
+.names{font-size:15pt;font-weight:700}
+.rows{display:grid;grid-template-columns:34mm 1fr;row-gap:3.2mm;font-size:13pt}
+.rows b{font-weight:800}
+.link{margin-top:auto;background:#1d43c9;color:#fff;padding:9mm 16mm;font-size:13pt}
+.link strong{display:block;font-size:20pt;margin-top:1mm}
 </style></head><body>
-<h1>Lautaro Palombo</h1>
-<p><b>Desarrollo de software y proyectos con hardware</b></p>
-<p>CABA, Argentina | <a href="mailto:lautaro.palomboet36@gmail.com">lautaro.palomboet36@gmail.com</a> | <a href="https://github.com/Lautaro-06">github.com/Lautaro-06</a> | <a href="https://lautaro-06.github.io/">lautaro-06.github.io</a></p>
-<h2>Perfil</h2>
-<p>Terminé de cursar el secundario técnico en computación en 2026 (con materias pendientes de rendir). Armo aplicaciones web, de escritorio y proyectos con ESP32, apoyándome en herramientas de IA. Me interesa la lógica y la arquitectura de lo que construyo, y en equipo suelo tomar el rol de líder.</p>
-<h2>Proyectos</h2>
-<h3>Pixie, asistente de escritorio (líder de un equipo de 4)</h3>
-<p>Asistente para Windows que nació como un reloj con ESP32 y OLED, presentado en varios eventos. A mi nombre en el repositorio: modo Pomodoro, memoria de largo plazo y protección del número de WhatsApp. Electron, React, Node.js, C++.</p>
-<h3>Brain House, maqueta domótica (en dupla)</h3>
-<p>La ESP32 sirve su propia app web y controla puertas y luces. Me encargué del diseño lógico, las conexiones y el código.</p>
-<h3>Barra, gestión de pedidos para gastronomía (equipo de 4)</h3>
-<p>Funciona sin internet, con web de venta de licencias y 65 de 65 casos de prueba aprobados. Java, Python, SQLite, React, Node.js, MySQL.</p>
-<h3>FitPocket, entrenamiento y alimentación (equipo)</h3>
-<p>App web con planes generados con IA. Trabajé en el onboarding del backend. React, Express, MongoDB, JWT.</p>
-<h3>GymConnect y escáner de red</h3>
-<p>Sistema para gimnasios (React, Express, Sequelize) y escáner de red en Java con exportación a CSV.</p>
-<h2>Habilidades</h2>
-<p><b>Lenguajes:</b> Python, JavaScript, Java, SQL, C++ (Arduino)</p>
-<p><b>Web y datos:</b> React, Node.js, Express, MySQL, MongoDB, Sequelize</p>
-<p><b>Hardware y redes:</b> ESP32, Arduino, electrónica básica, redes y servidores</p>
-<p><b>Herramientas:</b> Git, GitHub, Git Bash, Claude Code</p>
-<p><b>Idiomas:</b> español nativo, inglés técnico intermedio</p>
-<h2>Formación</h2>
-<p><b>Secundario técnico en computación</b>, ET N° 36 D.E. 15 “Alte. Guillermo Brown”, 2020 a 2026 (materias pendientes de rendir).</p>
-<p>Materias afines: Organización de las Computadoras, Algoritmos y Estructuras de Datos, Análisis de Sistemas, Proyecto Informático I (Arduino y ESP32).</p>
-<h2>Otra experiencia</h2>
-<p>Diseño de flyers y edición de video.</p>
+<header>
+  <img src="assets/img/lauta-cv.webp" alt="">
+  <div>
+    <h1>Lautaro<br>Palombo</h1>
+    <p class="role">Desarrollo de software y hardware</p>
+    <p class="contact">lautaro.palomboet36@gmail.com<br>Buenos Aires, Argentina<br>github.com/Lautaro-06</p>
+  </div>
+</header>
+<main>
+  <div class="stat"><b>6</b><span>proyectos funcionales<small>Pixie, Barra, FitPocket, Brain House, GymConnect y escáner de red</small></span></div>
+  <section>
+    <h2>Áreas que abarcan</h2>
+    <div class="areas"><span>Web</span><span>Escritorio</span><span>Hardware ESP32</span><span>Redes</span><span>Bases de datos</span></div>
+  </section>
+  <section>
+    <h2>Habilidades</h2>
+    <div class="rows">
+      <b>Lenguajes</b><span>Python, JavaScript, Java, SQL, C++</span>
+      <b>Tecnologías</b><span>React, Node.js, Express, MySQL, MongoDB</span>
+      <b>Idiomas</b><span>Español nativo, inglés técnico</span>
+    </div>
+  </section>
+  <section>
+    <h2>Formación</h2>
+    <p>Secundario técnico en computación, ET N° 36 “Alte. Guillermo Brown” (2020 a 2026)</p>
+  </section>
+</main>
+<a class="link" href="https://lautaro-06.github.io/">Probá mis proyectos en línea:<strong>lautaro-06.github.io</strong></a>
 </body></html>
