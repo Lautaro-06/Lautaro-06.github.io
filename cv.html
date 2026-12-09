@@ -5,53 +5,79 @@
 @page{size:A4;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:210mm;height:297mm}
-body{font:13.5pt/1.45 A,sans-serif;color:#0f1c33;display:flex;flex-direction:column}
+body{font:13.5pt/1.42 A,sans-serif;color:#111;padding:13mm 16mm 0}
 a{color:inherit;text-decoration:none}
-header{background:#0a1026;color:#fff;padding:16mm 16mm 14mm;display:flex;gap:10mm;align-items:center}
-header img{width:44mm;height:44mm;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1.2mm solid #9fd3ff;flex:none}
-h1{font-size:34pt;line-height:1.02;letter-spacing:-.02em}
-.role{font-size:15pt;color:#9fd3ff;font-weight:700;margin:2mm 0 4mm}
-.contact{font-size:12pt;line-height:1.55;color:#dbe4ff}
-main{flex:1;padding:12mm 16mm 0;display:flex;flex-direction:column;gap:9mm}
-.stat{display:flex;align-items:center;gap:8mm}
-.stat b{font-size:68pt;line-height:.9;color:#1d43c9;letter-spacing:-.03em}
-.stat span{font-size:18pt;line-height:1.2;font-weight:700}
-.stat small{display:block;font-size:12pt;font-weight:400;color:#4a5772;margin-top:1mm}
-h2{font-size:12pt;color:#1d43c9;margin-bottom:3mm}
-.areas{display:flex;flex-wrap:wrap;gap:3mm}
-.areas span{font-size:14pt;font-weight:700;padding:2mm 5mm;border:.5mm solid #1d43c9;border-radius:8mm}
-.names{font-size:15pt;font-weight:700}
-.rows{display:grid;grid-template-columns:34mm 1fr;row-gap:3.2mm;font-size:13pt}
-.rows b{font-weight:800}
-.link{margin-top:auto;background:#1d43c9;color:#fff;padding:9mm 16mm;font-size:13pt}
-.link strong{display:block;font-size:20pt;margin-top:1mm}
+header{display:flex;align-items:center;gap:8mm;padding-bottom:7mm}
+header img{width:38mm;height:38mm;border-radius:50%;flex:none;border:.8mm solid #1d43c9}
+.id{flex:1}
+h1{font-size:30pt;line-height:1.05}
+.role{font-size:14pt;color:#1d43c9;font-weight:700;margin-top:1mm}
+.contact{font-size:12pt;line-height:1.6;text-align:right}
+.contact b{font-weight:800}
+section{border-top:.4mm solid #111;padding:6.5mm 0;display:grid;grid-template-columns:44mm 1fr;gap:4mm}
+h2{font-size:15pt;line-height:1.2}
+ul{list-style:none}
+li{padding-left:5mm;position:relative}
+li::before{content:"";position:absolute;left:0;top:.62em;width:1.6mm;height:1.6mm;border-radius:50%;background:#1d43c9}
+.proj{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;row-gap:1.5mm}
+.proj li b{font-weight:800}
+.proj small{display:block;font-size:11.5pt;color:#555;line-height:1.25}
+.count{font-size:13pt;margin-bottom:2mm}
+.count b{font-size:20pt;color:#1d43c9}
+.foot{position:absolute;left:0;right:0;bottom:0;background:#1d43c9;color:#fff;padding:7mm 16mm;font-size:12pt;display:flex;justify-content:space-between;align-items:center}
+.foot strong{font-size:15pt}
 </style></head><body>
 <header>
   <img src="assets/img/lauta-cv.webp" alt="">
-  <div>
-    <h1>Lautaro<br>Palombo</h1>
-    <p class="role">Desarrollo de software y hardware</p>
-    <p class="contact">lautaro.palomboet36@gmail.com<br>Buenos Aires, Argentina<br>github.com/Lautaro-06</p>
+  <div class="id"><h1>Lautaro Palombo</h1><p class="role">Desarrollo de software y hardware</p></div>
+  <div class="contact">
+    <b>Localidad:</b> CABA, Buenos Aires<br>
+    <b>Mail:</b> lautaro.palomboet36@gmail.com<br>
+    <b>GitHub:</b> github.com/Lautaro-06
   </div>
 </header>
-<main>
-  <div class="stat"><b>6</b><span>proyectos funcionales<small>Pixie, Barra, FitPocket, Brain House, GymConnect y escáner de red</small></span></div>
-  <section>
-    <h2>Áreas que abarcan</h2>
-    <div class="areas"><span>Web</span><span>Escritorio</span><span>Hardware ESP32</span><span>Redes</span><span>Bases de datos</span></div>
-  </section>
-  <section>
-    <h2>Habilidades</h2>
-    <div class="rows">
-      <b>Lenguajes</b><span>Python, JavaScript, Java, SQL, C++</span>
-      <b>Tecnologías</b><span>React, Node.js, Express, MySQL, MongoDB</span>
-      <b>Idiomas</b><span>Español nativo, inglés técnico</span>
-    </div>
-  </section>
-  <section>
-    <h2>Formación</h2>
-    <p>Secundario técnico en computación, ET N° 36 “Alte. Guillermo Brown” (2020 a 2026)</p>
-  </section>
-</main>
-<a class="link" href="https://lautaro-06.github.io/">Probá mis proyectos en línea:<strong>lautaro-06.github.io</strong></a>
+
+<section><h2>Perfil</h2>
+  <p>Desarrollo aplicaciones web, de escritorio y proyectos con ESP32. En equipo suelo coordinar y repartir tareas, y me interesa entender la lógica de lo que construyo.</p>
+</section>
+
+<section><h2>Proyectos funcionales</h2>
+  <div>
+    <p class="count"><b>6</b> proyectos, en <b>5</b> áreas</p>
+    <ul class="proj">
+      <li><b>Pixie</b><small>Escritorio, ESP32</small></li>
+      <li><b>Barra</b><small>Escritorio, web, bases de datos</small></li>
+      <li><b>FitPocket</b><small>Web, bases de datos</small></li>
+      <li><b>GymConnect</b><small>Web, bases de datos</small></li>
+      <li><b>Brain House</b><small>Hardware ESP32</small></li>
+      <li><b>Escáner de red</b><small>Redes</small></li>
+    </ul>
+  </div>
+</section>
+
+<section><h2>Habilidades</h2>
+  <ul>
+    <li><b>Lenguajes:</b> Python, JavaScript, Java, SQL, C++</li>
+    <li><b>Tecnologías:</b> React, Node.js, Express, MySQL, MongoDB</li>
+    <li><b>Hardware y redes:</b> ESP32, Arduino, redes y servidores</li>
+  </ul>
+</section>
+
+<section><h2>Formación</h2>
+  <ul>
+    <li>Secundario técnico en computación, ET N° 36 “Alte. Guillermo Brown” (2020 a 2026)</li>
+  </ul>
+</section>
+
+<section><h2>Experiencia</h2>
+  <ul>
+    <li>Freelance: edición de video y diseño de flyers para clientes</li>
+  </ul>
+</section>
+
+<section><h2>Idiomas</h2>
+  <ul><li>Español nativo</li><li>Inglés técnico</li></ul>
+</section>
+
+<a class="foot" href="https://lautaro-06.github.io/"><span>Probá mis proyectos en línea</span><strong>lautaro-06.github.io</strong></a>
 </body></html>
