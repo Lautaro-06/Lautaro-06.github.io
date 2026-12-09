@@ -160,3 +160,11 @@ $('#copy').addEventListener('click', async () => {
   }
   out.textContent = ok ? `Copiado: ${mail}` : 'No pude copiarlo solo: ya quedó seleccionado, copialo con Ctrl+C.';
 });
+
+// Escribirme: en compu abre Gmail en una pestaña nueva (mailto no hace nada sin app de correo);
+// en celu deja mailto, que abre la app de mail.
+const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
+if (!mobile) {
+  const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=lautaro.palomboet36@gmail.com&su=' + encodeURIComponent('Contacto desde tu portafolio');
+  $$('a[href^="mailto:"]').forEach(a => { a.href = gmail; a.target = '_blank'; a.rel = 'noopener'; });
+}
