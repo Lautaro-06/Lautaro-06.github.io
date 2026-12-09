@@ -5,31 +5,31 @@
 @page{size:A4;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:210mm;height:297mm}
-body{font:13.5pt/1.42 A,sans-serif;color:#111;padding:13mm 16mm 0}
+body{font:15pt/1.38 A,sans-serif;color:#111;padding:12mm 16mm 0}
 a{color:inherit;text-decoration:none}
-header{display:flex;align-items:center;gap:8mm;padding-bottom:7mm}
-header img{width:38mm;height:38mm;border-radius:50%;flex:none;border:.8mm solid #1d43c9}
+header{display:flex;align-items:center;gap:8mm;padding-bottom:6mm}
+header img{width:42mm;height:42mm;border-radius:50%;flex:none;border:.9mm solid #1d43c9;object-fit:cover}
 .id{flex:1}
-h1{font-size:30pt;line-height:1.05}
-.role{font-size:14pt;color:#1d43c9;font-weight:700;margin-top:1mm}
-.contact{font-size:12pt;line-height:1.6;text-align:right}
+h1{font-size:32pt;line-height:1.02}
+.role{white-space:nowrap;font-size:15pt;color:#1d43c9;font-weight:700;margin-top:2mm;line-height:1.2}
+.contact{font-size:11.5pt;line-height:1.55;text-align:right}
 .contact b{font-weight:800}
-section{border-top:.4mm solid #111;padding:6.5mm 0;display:grid;grid-template-columns:44mm 1fr;gap:4mm}
-h2{font-size:15pt;line-height:1.2}
+section{border-top:.4mm solid #111;padding:5mm 0;display:grid;grid-template-columns:42mm 1fr;gap:4mm}
+h2{font-size:16pt;line-height:1.15}
 ul{list-style:none}
-li{padding-left:5mm;position:relative}
-li::before{content:"";position:absolute;left:0;top:.62em;width:1.6mm;height:1.6mm;border-radius:50%;background:#1d43c9}
-.proj{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;row-gap:1.5mm}
-.proj li b{font-weight:800}
-.proj small{display:block;font-size:11.5pt;color:#555;line-height:1.25}
-.count{font-size:13pt;margin-bottom:2mm}
-.count b{font-size:20pt;color:#1d43c9}
-.foot{position:absolute;left:0;right:0;bottom:0;background:#1d43c9;color:#fff;padding:7mm 16mm;font-size:12pt;display:flex;justify-content:space-between;align-items:center}
-.foot strong{font-size:15pt}
+li{padding-left:5.5mm;position:relative}
+li::before{content:"";position:absolute;left:0;top:.6em;width:1.8mm;height:1.8mm;border-radius:50%;background:#1d43c9}
+.count{font-size:15pt;margin-bottom:2.5mm}
+.count b{font-size:26pt;color:#1d43c9;line-height:1}
+.proj{display:grid;grid-template-columns:1fr 1fr;column-gap:5mm;row-gap:2mm}
+.proj li b{font-weight:800;font-size:16pt}
+.proj small{display:block;font-size:12pt;color:#444;line-height:1.2}
+.foot{position:absolute;left:0;right:0;bottom:0;background:#1d43c9;color:#fff;padding:7mm 16mm;font-size:13pt;display:flex;justify-content:space-between;align-items:center}
+.foot strong{font-size:17pt}
 </style></head><body>
 <header>
   <img src="assets/img/lauta-cv.webp" alt="">
-  <div class="id"><h1>Lautaro Palombo</h1><p class="role">Desarrollo de software y hardware</p></div>
+  <div class="id"><h1>Lautaro Palombo</h1><p class="role">Software y hardware</p></div>
   <div class="contact">
     <b>Localidad:</b> CABA, Buenos Aires<br>
     <b>Mail:</b> lautaro.palomboet36@gmail.com<br>
@@ -37,18 +37,14 @@ li::before{content:"";position:absolute;left:0;top:.62em;width:1.6mm;height:1.6m
   </div>
 </header>
 
-<section><h2>Perfil</h2>
-  <p>Desarrollo aplicaciones web, de escritorio y proyectos con ESP32. En equipo suelo coordinar y repartir tareas, y me interesa entender la lógica de lo que construyo.</p>
-</section>
-
 <section><h2>Proyectos funcionales</h2>
   <div>
-    <p class="count"><b>6</b> proyectos, en <b>5</b> áreas</p>
+    <p class="count"><b>6</b> proyectos en <b>5</b> áreas</p>
     <ul class="proj">
       <li><b>Pixie</b><small>Escritorio, ESP32</small></li>
-      <li><b>Barra</b><small>Escritorio, web, bases de datos</small></li>
-      <li><b>FitPocket</b><small>Web, bases de datos</small></li>
-      <li><b>GymConnect</b><small>Web, bases de datos</small></li>
+      <li><b>Barra</b><small>Escritorio, web, datos</small></li>
+      <li><b>FitPocket</b><small>Web, datos</small></li>
+      <li><b>GymConnect</b><small>Web, datos</small></li>
       <li><b>Brain House</b><small>Hardware ESP32</small></li>
       <li><b>Escáner de red</b><small>Redes</small></li>
     </ul>
@@ -58,25 +54,25 @@ li::before{content:"";position:absolute;left:0;top:.62em;width:1.6mm;height:1.6m
 <section><h2>Habilidades</h2>
   <ul>
     <li><b>Lenguajes:</b> Python, JavaScript, Java, SQL, C++</li>
-    <li><b>Tecnologías:</b> React, Node.js, Express, MySQL, MongoDB</li>
-    <li><b>Hardware y redes:</b> ESP32, Arduino, redes y servidores</li>
+    <li><b>Web:</b> React, Node.js, Express, MySQL, MongoDB</li>
+    <li><b>Hardware y redes:</b> ESP32, Arduino, servidores</li>
   </ul>
+</section>
+
+<section><h2>Perfil</h2>
+  <p>Lidero y reparto tareas en equipo. Me importa entender cómo funciona lo que construyo.</p>
 </section>
 
 <section><h2>Formación</h2>
-  <ul>
-    <li>Secundario técnico en computación, ET N° 36 “Alte. Guillermo Brown” (2020 a 2026)</li>
-  </ul>
+  <p>Técnico en computación (2020 a 2026)</p>
 </section>
 
 <section><h2>Experiencia</h2>
-  <ul>
-    <li>Freelance: edición de video y diseño de flyers para clientes</li>
-  </ul>
+  <p>Freelance: edición de video y diseño de flyers</p>
 </section>
 
 <section><h2>Idiomas</h2>
-  <ul><li>Español nativo</li><li>Inglés técnico</li></ul>
+  <p>Español nativo, inglés técnico</p>
 </section>
 
 <a class="foot" href="https://lautaro-06.github.io/"><span>Probá mis proyectos en línea</span><strong>lautaro-06.github.io</strong></a>
