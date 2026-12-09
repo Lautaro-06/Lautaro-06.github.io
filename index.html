@@ -1,656 +1,221 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lautaro Palombo — Full Stack & Systems</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lautaro Palombo: software y hardware, Buenos Aires</title>
+  <meta property="og:title" content="Lautaro Palombo: software y hardware">
+  <meta property="og:description" content="Proyectos que se pueden probar y verificar. Buenos Aires.">
+  <meta property="og:image" content="https://lautaro-06.github.io/assets/img/og.png">
+  <meta property="og:url" content="https://lautaro-06.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1026'/%3E%3Cpath d='M7 10h7v10H7zM18 10h7v10h-7zM14 22h4v2h-4z' fill='%239fd3ff'/%3E%3C/svg%3E">
+  <meta name="description" content="Portafolio y CV de Lautaro Palombo, Buenos Aires. Desarrollo de software y proyectos con ESP32.">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className = "js";</script>
 </head>
 <body>
+  <a class="skip" href="#proyectos">Saltar a los proyectos</a>
 
-  <!-- Canvas de partículas — controlado enteramente desde script.js -->
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="progress" aria-hidden="true"></div>
 
-  <!-- ============================================================
-       NAV
-  ============================================================ -->
-  <nav class="nav" id="nav">
-    <a href="#hero" class="nav__logo">L<span class="accent">.</span></a>
-    <ul class="nav__links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#cv">CV</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  <header class="top glass">
+    <a class="brand" href="#inicio">Lautaro Palombo</a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#metodo">Método</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button type="button" class="size" id="size" aria-pressed="false" aria-label="Texto grande">Aa</button>
+  </header>
 
-  <!-- Menú mobile — overlay full screen -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-menu__close" id="mobileClose" aria-label="Cerrar menú">✕</button>
-    <ul>
-      <li><a href="#about"    class="mobile-link">About</a></li>
-      <li><a href="#projects" class="mobile-link">Projects</a></li>
-      <li><a href="#skills"   class="mobile-link">Skills</a></li>
-      <li><a href="#cv"       class="mobile-link">CV</a></li>
-      <li><a href="#contact"  class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <!-- ============================================================
-       HERO
-       Layout de dos columnas:
-       izquierda = texto | derecha = protoboard SVG con OLED
-  ============================================================ -->
-  <section class="hero" id="hero">
-    <div class="hero__grid-lines" aria-hidden="true"></div>
-
-    <div class="hero__layout">
-
-      <!-- ── Columna izquierda: texto ── -->
-      <div class="hero__content">
-        <p class="hero__eyebrow reveal" data-reveal="up">Estudiante técnico · Buenos Aires</p>
-        <h1 class="hero__name reveal" data-reveal="left">
-          Lautaro Palombo<span class="accent">.</span>
-        </h1>
-        <p class="hero__role reveal" data-reveal="up">
-          <span class="mono">~/</span> Computer Technician Student
-          <span class="cursor" aria-hidden="true">_</span>
-        </p>
-        <p class="hero__tagline reveal" data-reveal="up">
-          Backend, bases de datos y sistemas embebidos —<br />del servidor al hardware.
-        </p>
-        <div class="hero__cta reveal" data-reveal="up">
-          <a href="#projects" class="btn btn--primary">Ver proyectos</a>
-          <a href="#cv"       class="btn btn--ghost">Ver CV</a>
-          <a href="#contact"  class="btn btn--ghost">Contacto</a>
+  <main id="inicio">
+    <section class="hero wrap">
+      <div>
+        <p class="who">Buenos Aires, Argentina</p>
+        <h1>Armo software y lo conecto con hardware.</h1>
+        <p class="lead">Apps web, de escritorio y proyectos con ESP32. Abajo está lo que construí, qué parte hice y dónde comprobarlo.</p>
+        <div class="actions">
+          <a class="btn solid" href="mailto:lautaro.palomboet36@gmail.com?subject=Contacto%20desde%20tu%20portafolio">Escribirme</a>
+          <a class="btn" href="cv.pdf" download="CV-Lautaro-Palombo.pdf">Descargar CV</a>
         </div>
+        <ul class="proof">
+          <li><a href="#p-pixie"><strong>Pixie</strong> publicada para Windows, en equipo</a></li>
+          <li><a href="#p-barra"><strong>Barra</strong> con 65 de 65 casos de prueba aprobados, en equipo</a></li>
+          <li><a href="#p-casa"><strong>Brain House</strong>, maqueta funcional con ESP32, en dupla</a></li>
+        </ul>
       </div>
 
-      <!-- ── Columna derecha: protoboard SVG ── -->
-      <div class="hero__board reveal" data-reveal="right" aria-hidden="true">
-        <!--
-          PROTOBOARD con ESP32 DevKit y OLED 128x64
-          Todo dibujado en SVG inline — sin dependencias externas.
-          La animación del texto "Hello World!" está en script.js (función typeOLED).
-        -->
-        <svg class="board-svg" viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <!-- Glow dorado para pines y LEDs -->
-            <filter id="glow-gold" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="2.5" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <!-- Glow verde para el LED de power -->
-            <filter id="glow-green" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="3" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <!-- Glow azul para la OLED -->
-            <filter id="glow-oled" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="4" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <!-- Pattern de agujeros de protoboard -->
-            <pattern id="holes" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-              <circle cx="5" cy="5" r="1.2" fill="#1a2a1a" opacity="0.7"/>
-            </pattern>
-          </defs>
-
-          <!-- ── BASE DE LA PROTOBOARD ── -->
-          <rect x="10" y="10" width="320" height="400" rx="8" ry="8" fill="#2d4a2d" stroke="#1a3a1a" stroke-width="2"/>
-          <!-- Textura de agujeros -->
-          <rect x="10" y="10" width="320" height="400" rx="8" fill="url(#holes)"/>
-
-          <!-- Líneas de poder (rojo/azul) en los bordes -->
-          <rect x="18" y="20" width="304" height="6" rx="2" fill="#c0392b" opacity="0.8"/>
-          <rect x="18" y="30" width="304" height="6" rx="2" fill="#2980b9" opacity="0.8"/>
-          <rect x="18" y="384" width="304" height="6" rx="2" fill="#c0392b" opacity="0.8"/>
-          <rect x="18" y="374" width="304" height="6" rx="2" fill="#2980b9" opacity="0.8"/>
-
-          <!-- ── ESP32 DevKit ── -->
-          <!-- Cuerpo principal del módulo -->
-          <rect x="100" y="220" width="140" height="80" rx="4" fill="#1a1a2e" stroke="#4a4a6a" stroke-width="1.5"/>
-          <!-- Módulo WiFi (cuadrado brillante) -->
-          <rect x="118" y="228" width="40" height="32" rx="2" fill="#2d2d4a" stroke="#6a6a9a" stroke-width="1"/>
-          <rect x="122" y="232" width="32" height="24" rx="1" fill="#1a1a3a" stroke="#8a8aaa" stroke-width="0.5"/>
-          <!-- Chip principal -->
-          <rect x="168" y="232" width="28" height="22" rx="2" fill="#0d0d1a" stroke="#4a4a6a" stroke-width="1"/>
-          <text x="182" y="246" font-family="JetBrains Mono, monospace" font-size="4" fill="#6a6aaa" text-anchor="middle">ESP32</text>
-          <!-- Label del módulo -->
-          <text x="170" y="314" font-family="JetBrains Mono, monospace" font-size="6" fill="#aaaacc" text-anchor="middle">ESP32 DevKit</text>
-
-          <!-- Pines lado izquierdo del ESP32 -->
-          <g fill="#d4a843" filter="url(#glow-gold)">
-            <rect x="94"  y="224" width="6" height="3" rx="1"/>
-            <rect x="94"  y="232" width="6" height="3" rx="1"/>
-            <rect x="94"  y="240" width="6" height="3" rx="1"/>
-            <rect x="94"  y="248" width="6" height="3" rx="1"/>
-            <rect x="94"  y="256" width="6" height="3" rx="1"/>
-            <rect x="94"  y="264" width="6" height="3" rx="1"/>
-            <rect x="94"  y="272" width="6" height="3" rx="1"/>
-            <rect x="94"  y="280" width="6" height="3" rx="1"/>
-            <rect x="94"  y="288" width="6" height="3" rx="1"/>
-          </g>
-          <!-- Pines lado derecho del ESP32 -->
-          <g fill="#d4a843" filter="url(#glow-gold)">
-            <rect x="240" y="224" width="6" height="3" rx="1"/>
-            <rect x="240" y="232" width="6" height="3" rx="1"/>
-            <rect x="240" y="240" width="6" height="3" rx="1"/>
-            <rect x="240" y="248" width="6" height="3" rx="1"/>
-            <rect x="240" y="256" width="6" height="3" rx="1"/>
-            <rect x="240" y="264" width="6" height="3" rx="1"/>
-            <rect x="240" y="272" width="6" height="3" rx="1"/>
-            <rect x="240" y="280" width="6" height="3" rx="1"/>
-            <rect x="240" y="288" width="6" height="3" rx="1"/>
-          </g>
-
-          <!-- LED de power (verde parpadeante — animado con CSS) -->
-          <circle class="led-power" cx="234" cy="226" r="4" fill="#00e676" filter="url(#glow-green)"/>
-
-          <!-- Puerto USB -->
-          <rect x="152" y="295" width="36" height="12" rx="3" fill="#888" stroke="#aaa" stroke-width="1"/>
-          <rect x="156" y="298" width="28" height="6" rx="1" fill="#555"/>
-          <text x="170" y="304.5" font-family="JetBrains Mono, monospace" font-size="4" fill="#ccc" text-anchor="middle">USB</text>
-
-          <!-- Cables de conexión ESP32 → OLED -->
-          <line x1="120" y1="224" x2="120" y2="180" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.8"/>
-          <line x1="130" y1="224" x2="130" y2="180" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.8"/>
-          <line x1="140" y1="224" x2="155" y2="180" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.8"/>
-          <line x1="150" y1="224" x2="185" y2="180" stroke="#3498db" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.8"/>
-
-          <!-- ── OLED 128x64 ── -->
-          <!-- PCB de la OLED -->
-          <rect x="105" y="100" width="130" height="80" rx="4" fill="#1a1a2e" stroke="#3a3a5a" stroke-width="1.5"/>
-          <!-- Pantalla OLED (fondo negro cuando está off, azul oscuro cuando está on) -->
-          <rect id="oled-screen" x="112" y="108" width="116" height="52" rx="2" fill="#000a14" stroke="#1a4a7a" stroke-width="1"/>
-          <!-- Glow de la pantalla cuando está activa -->
-          <rect x="112" y="108" width="116" height="52" rx="2" fill="none" stroke="#1a8aff" stroke-width="0.5" opacity="0.4" filter="url(#glow-oled)"/>
-          <!-- Label del módulo OLED -->
-          <text x="170" y="192" font-family="JetBrains Mono, monospace" font-size="5.5" fill="#8888aa" text-anchor="middle">OLED 128×64</text>
-          <!-- Pines de la OLED -->
-          <g fill="#d4a843" filter="url(#glow-gold)">
-            <rect x="148" y="176" width="4" height="8" rx="1"/>
-            <rect x="158" y="176" width="4" height="8" rx="1"/>
-            <rect x="168" y="176" width="4" height="8" rx="1"/>
-            <rect x="178" y="176" width="4" height="8" rx="1"/>
-          </g>
-          <!-- Labels de pines -->
-          <text x="150" y="192" font-family="JetBrains Mono, monospace" font-size="4" fill="#888" text-anchor="middle">GND</text>
-          <text x="160" y="192" font-family="JetBrains Mono, monospace" font-size="4" fill="#e74c3c" text-anchor="middle">VCC</text>
-          <text x="170" y="192" font-family="JetBrains Mono, monospace" font-size="4" fill="#f39c12" text-anchor="middle">SCL</text>
-          <text x="180" y="192" font-family="JetBrains Mono, monospace" font-size="4" fill="#3498db" text-anchor="middle">SDA</text>
-
-          <!-- TEXTO EN LA OLED — se reemplaza dinámicamente desde script.js -->
-          <!-- El ID "oled-text" es el que usa la función typeOLED() en script.js -->
-          <text id="oled-text"
-                x="124" y="130"
-                font-family="JetBrains Mono, monospace"
-                font-size="7"
-                fill="#00aaff"
-                filter="url(#glow-oled)">
-          </text>
-          <!-- Cursor de la OLED — parpadeante -->
-          <rect id="oled-cursor" x="124" y="134" width="6" height="9" fill="#00aaff" opacity="0.8">
-            <animate attributeName="opacity" values="0.8;0;0.8" dur="1s" repeatCount="indefinite"/>
-          </rect>
-
-          <!-- Segunda línea en la OLED -->
-          <text x="124" y="148"
-                font-family="JetBrains Mono, monospace"
-                font-size="5.5"
-                fill="#0066cc"
-                opacity="0.7">
-            &gt; GPIO / WiFi / I2C
-          </text>
-
-          <!-- Resistencias en la protoboard -->
-          <g>
-            <!-- Resistencia 1 -->
-            <line x1="45" y1="330" x2="65" y2="330" stroke="#d4a843" stroke-width="1.5"/>
-            <rect x="50" y="326" width="20" height="8" rx="2" fill="#c8a06a" stroke="#8b6914" stroke-width="1"/>
-            <line x1="52" y1="326" x2="52" y2="334" stroke="#f90" stroke-width="1.5"/>
-            <line x1="57" y1="326" x2="57" y2="334" stroke="#a00" stroke-width="1.5"/>
-            <line x1="62" y1="326" x2="62" y2="334" stroke="#a00" stroke-width="1.5"/>
-
-            <!-- Resistencia 2 -->
-            <line x1="260" y1="330" x2="280" y2="330" stroke="#d4a843" stroke-width="1.5"/>
-            <rect x="265" y="326" width="20" height="8" rx="2" fill="#c8a06a" stroke="#8b6914" stroke-width="1"/>
-            <line x1="267" y1="326" x2="267" y2="334" stroke="#f90" stroke-width="1.5"/>
-            <line x1="272" y1="326" x2="272" y2="334" stroke="#888" stroke-width="1.5"/>
-            <line x1="277" y1="326" x2="277" y2="334" stroke="#888" stroke-width="1.5"/>
-          </g>
-
-          <!-- Capacitor -->
-          <line x1="170" y1="355" x2="170" y2="368" stroke="#d4a843" stroke-width="1.5"/>
-          <rect x="162" y="355" width="16" height="10" rx="1" fill="#4444aa" stroke="#6666cc" stroke-width="1"/>
-          <text x="170" y="363" font-family="JetBrains Mono, monospace" font-size="4.5" fill="#aaaaff" text-anchor="middle">10µF</text>
-
-          <!-- Label general -->
-          <text x="170" y="408" font-family="JetBrains Mono, monospace" font-size="5" fill="#4a7a4a" text-anchor="middle" opacity="0.6">
-            ESP32 + OLED I2C · LAN · REST API
-          </text>
-        </svg>
-      </div>
-      <!-- fin columna derecha -->
-
-    </div><!-- fin hero__layout -->
-
-    <div class="hero__scroll-hint" aria-hidden="true">
-      <span class="mono">scroll</span>
-      <div class="hero__scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ABOUT
-  ============================================================ -->
-  <section class="about section" id="about">
-    <div class="container">
-      <div class="section-label reveal" data-reveal="left">
-        <span class="mono accent">01.</span> About me
-      </div>
-      <div class="about__grid">
-
-        <div class="about__text reveal" data-reveal="left">
-          <h2 class="about__heading">Proyectos Actuales<br /></h2>
-          <p>
-            Actualmente desarrollo proyectos que combinan backend, networking y sistemas embebidos. Entre ellos están FitPocket, una aplicación full stack con Node.js y MongoDB enfocada en lógica de negocio real; Mouse Mesh, una solución peer-to-peer sobre red LAN para interacción entre múltiples computadoras; y PIXIE, un asistente embebido construido sobre hardware real dentro de un reloj inteligente. Además de lo aprendido en la escuela técnica, incorporo inteligencia artificial como herramienta de investigación, prototipado y aprendizaje para explorar tecnologías nuevas mientras construyo. Hoy ya no programo solo para aprobar trabajos prácticos: programo para convertir ideas en sistemas reales.</p>
+      <figure class="house glass">
+        <svg id="iso" viewBox="0 0 520 430" role="group" aria-label="Maqueta isométrica de una casa con dos luces y una puerta"></svg>
+        <div class="switches">
+          <button type="button" role="switch" aria-checked="false" data-key="living">Living</button>
+          <button type="button" role="switch" aria-checked="false" data-key="cuarto">Cuarto</button>
+          <button type="button" role="switch" aria-checked="false" data-key="puerta">Puerta</button>
         </div>
+        <p class="status" id="status" role="status">Todo apagado, puerta cerrada.</p>
+        <figcaption>Simulación de Brain House, mi maqueta donde una ESP32 mueve servos y LEDs desde una app web local. Tocá los botones o la casa.</figcaption>
+      </figure>
+    </section>
 
-        <div class="about__card reveal" data-reveal="right">
-          <div class="about__card-inner">
-            <div class="about__stat">
-              <span class="about__stat-num accent" data-count="6" data-suffix="+">6+</span>
-              <span class="about__stat-label">Años en escuela técnica</span>
+    <section class="wrap" id="proyectos">
+      <h2 class="reveal">Proyectos</h2>
+
+      <article class="project glass reveal" id="p-pixie">
+        <div class="info">
+          <h3>Pixie</h3>
+          <p>Asistente de escritorio para Windows que se llama por voz o con Ctrl+Espacio. Nació como un reloj con ESP32 y pantalla OLED.</p>
+          <dl class="case">
+            <dt>Decisiones</dt><dd>No manda audio hasta que la llamás. Cada persona usa su propia clave de IA: el instalador no trae ninguna.</dd>
+            <dt>Mi parte</dt><dd>Lidero el equipo de 4. En el historial figuran a mi nombre el modo Pomodoro, la memoria de largo plazo y la protección del número de WhatsApp.</dd>
+          </dl>
+          <p class="stack">Electron, React, Node.js, C++ en ESP32</p>
+          <p class="links"><a href="https://github.com/Lautaro-06/Pixie-2.0/commits?author=Lautaro-06" target="_blank" rel="noopener">Ver mis commits</a> <a href="https://github.com/Lautaro-06/Pixie-2.0/tree/main/test" target="_blank" rel="noopener">Pruebas</a> <a href="https://github.com/Lautaro-06/Pixie-2.0/releases/latest" target="_blank" rel="noopener">Descargar</a></p>
+        </div>
+        <div class="stage">
+          <div class="tabs"><button type="button" data-view="pixie-demo" aria-pressed="true">Probar</button><button type="button" data-view="pixie-shot" aria-pressed="false">Captura real</button></div>
+          <div class="view" id="pixie-demo">
+            <div class="screen"><canvas id="pixieBig" width="64" height="32" role="img" aria-label="Cara de Pixie"></canvas></div>
+            <p class="say" id="pixieSay" role="status">Acá estoy. Pedime algo.</p>
+            <div class="chips">
+              <button type="button" data-ask="hora">¿Qué hora es?</button>
+              <button type="button" data-ask="agua">Recordame tomar agua</button>
+              <button type="button" data-ask="app">Abrí la calculadora</button>
+              <button type="button" data-ask="mimo">Sos genia</button>
             </div>
-            <div class="about__stat">
-              <span class="about__stat-num accent" data-count="5">6</span>
-              <span class="about__stat-label">Sistemas funcionales</span>
+            <p class="note">Simulación: las respuestas están guionadas. La cara usa el código de la app.</p>
+          </div>
+          <div class="view" id="pixie-shot" hidden><img src="assets/img/pixie.webp" width="1200" height="630" alt="Página de descarga de Pixie"></div>
+        </div>
+      </article>
+
+      <article class="project glass flip reveal" id="p-barra">
+        <div class="info">
+          <h3>Barra</h3>
+          <p>Pedidos, mesas, cocina y stock para locales gastronómicos chicos, con una web que vende las licencias.</p>
+          <dl class="case">
+            <dt>Decisiones</dt><dd>Corre en la PC del local sin depender de internet, hace copias de seguridad y avisa al dueño por mail si falta stock.</dd>
+            <dt>Equipo</dt><dd>Proyecto de 4 personas, con manual de usuario y plan de pruebas escritos.</dd>
+          </dl>
+          <p class="stack">Java, Python (FastAPI), SQLite, React, Node.js, MySQL</p>
+          <p class="links"><a href="https://github.com/Lautaro-06/Barra/blob/main/docs/manual-de-usuario.md" target="_blank" rel="noopener">Manual</a> <a href="https://github.com/Lautaro-06/Barra/tree/main/pruebas" target="_blank" rel="noopener">Pruebas y resultados</a> <a href="https://github.com/Lautaro-06/Barra" target="_blank" rel="noopener">Código</a></p>
+        </div>
+        <div class="stage">
+          <div class="tabs"><button type="button" data-view="barra-shot" aria-pressed="true">Pantalla real</button><button type="button" data-view="barra-demo" aria-pressed="false">Probar</button></div>
+          <div class="view" id="barra-demo" hidden>
+            <div class="board">
+              <section><h4>En preparación</h4><ul data-col="0"></ul></section>
+              <section><h4>Listo</h4><ul data-col="1"></ul></section>
+              <section><h4>Entregado</h4><ul data-col="2"></ul></section>
             </div>
-            <div class="about__stat">
-              <span class="about__stat-num accent" data-count="3 Áreas técnicas">3 Áreas técnicas</span>
-              <span class="about__stat-label">Áreas técnicas: Software · Redes · Hardware</span>
-            </div>
-            <div class="about__focus">
-              <span class="mono accent">Actualmente construyendo:</span>
-              <ul>
-                <li>FitPocket — full stack con MongoDB</li>
-                <li>Modelado de datos con Mongoose</li>
-                <li>Autenticación JWT en Node.js</li>
-                <li>Gráficas de progreso con Chart.js</li>
-              </ul>
-            </div>
+            <button type="button" class="btn small" id="newOrder">Cargar pedido</button>
+            <p class="note">Simulación del tablero de cocina. Tocá un pedido para avanzarlo.</p>
+          </div>
+          <div class="view" id="barra-shot"><img src="assets/img/barra.webp" width="1080" height="680" alt="Tablero de cocina de Barra"></div>
+        </div>
+      </article>
+
+      <article class="project glass reveal" id="p-fit">
+        <div class="info">
+          <h3>FitPocket</h3>
+          <p>App de entrenamiento y alimentación que genera planes con IA y sigue el progreso, en español e inglés.</p>
+          <dl class="case">
+            <dt>Mi parte</dt><dd>Trabajé en el onboarding del backend: los datos iniciales de cada usuario.</dd>
+            <dt>Equipo</dt><dd>Con documentación de diseño, base de datos, pruebas y despliegue.</dd>
+          </dl>
+          <p class="stack">React, Node.js, Express, MongoDB, JWT</p>
+          <p class="links"><a href="https://github.com/Sofipow-007/FitPocket/commits?author=Lautaro-06" target="_blank" rel="noopener">Ver mis commits</a> <a href="https://github.com/Sofipow-007/FitPocket/tree/main/documentacion" target="_blank" rel="noopener">Documentación</a></p>
+        </div>
+        <div class="stage">
+          <div class="tabs"><button type="button" data-view="fit1" aria-pressed="true">Inicio</button><button type="button" data-view="fit2" aria-pressed="false">Plan</button><button type="button" data-view="fit3" aria-pressed="false">Checklist</button><button type="button" data-view="fit4" aria-pressed="false">Progreso</button></div>
+          <div class="phone tilt">
+            <img class="view" id="fit1" src="assets/img/fit1.webp" width="390" height="844" alt="Inicio de FitPocket">
+            <img class="view" id="fit2" src="assets/img/fit2.webp" width="390" height="844" alt="Plan semanal de FitPocket" hidden>
+            <img class="view" id="fit3" src="assets/img/fit3.webp" width="390" height="844" alt="Checklist diario de FitPocket" hidden>
+            <img class="view" id="fit4" src="assets/img/fit4.webp" width="390" height="844" alt="Progreso en FitPocket" hidden>
           </div>
         </div>
+      </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PROJECTS
-  ============================================================ -->
-  <section class="projects section" id="projects">
-    <div class="container">
-      <div class="section-label reveal" data-reveal="left">
-        <span class="mono accent">02.</span> Projects
-      </div>
-      <h2 class="section-heading reveal" data-reveal="up">Lo que construí.</h2>
-      <div class="projects__grid">
-
-        <!-- ── 01 FITPOCKET ──────────────────────────────────────
-        ─────────────────────────────────────────────────────────── -->
-        <article class="project-card project-card--featured reveal" data-reveal="up">
-          <div class="project-card__badge mono">En desarrollo</div>
-          <div class="project-card__header">
-            <span class="project-card__number mono accent">01</span>
-            <div class="project-card__links">
-              <a href="https://github.com/Sofipow-007/FitPocket.git"
-                 target="_blank" rel="noopener"
-                 aria-label="GitHub FitPocket" class="icon-link" title="Ver en GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-            </div>
+      <h3 class="more-title reveal">Hardware, redes y web</h3>
+      <div class="bento">
+        <article class="glass reveal wide">
+          <h4>Escáner de red</h4>
+          <p>Aplicación en Java que recorre un rango de IP, detecta equipos activos y exporta el resultado a CSV.</p>
+          <div class="scan-actions">
+            <button type="button" class="btn small" id="scan">Escanear</button>
+            <button type="button" class="btn small" id="csv" disabled>Exportar CSV</button>
           </div>
-          <h3 class="project-card__title">FitPocket</h3>
-          <p class="project-card__desc">
-            App full stack de fitness con onboarding personalizado, generación de planes de
-            entrenamiento y dieta, seguimiento de IMC y adherencia, gráficas de progreso y
-            sistema de notificaciones. Colecciones en MongoDB con Mongoose y autenticación JWT.
-          </p>
-          <div class="project-card__tech">
-            <span>Node.js</span><span>Express</span><span>MongoDB</span>
-            <span>Mongoose</span><span>JWT</span><span>Chart.js</span>
-          </div>
+          <div class="bar"><i id="scanBar"></i></div>
+          <table><thead><tr><th>IP</th><th>Equipo</th><th>Estado</th></tr></thead><tbody id="hosts"></tbody></table>
+          <p class="note">Simulación con datos de ejemplo. <a href="https://github.com/Lautaro-06/Actividad_14_Escaner_de_Red" target="_blank" rel="noopener">Ver el código</a></p>
         </article>
-
-        <!-- ── 02 SISTEMA GIMNASIO ────────────────────────────────
-        ─────────────────────────────────────────────────────────── -->
-        <article class="project-card reveal" data-reveal="up">
-          <div class="project-card__header">
-            <span class="project-card__number mono accent">02</span>
-            <div class="project-card__links">
-              <a href="https://github.com/Lautaro-06/GYMCONNECT.git"
-                 target="_blank" rel="noopener"
-                 aria-label="GitHub Gimnasio" class="icon-link" title="Ver en GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-card__title">Gym Connect</h3>
-          <p class="project-card__desc">
-            Plataforma full stack con roles (alumnos y profesores), login/registro con
-            sesiones, reservas de clases, módulo de ecommerce y envío de mails transaccionales.
-            Base de datos relacional con Sequelize y PostgreSQL.
-          </p>
-          <div class="project-card__tech">
-            <span>Node.js</span><span>Express</span><span>Sequelize</span>
-            <span>PostgreSQL</span><span>Nodemailer</span><span>JavaScript</span>
-          </div>
+        <article class="glass reveal" id="p-casa">
+          <h4>Brain House</h4>
+          <p>La ESP32 sirve su propia app web y mueve servos (puertas) y LEDs (luces). La hice con una compañera: me encargué del diseño lógico, las conexiones y el código.</p>
+          <p class="links"><a href="#inicio">Probar la simulación</a></p>
         </article>
-
-        <!-- ── 03 ESP32 DOMÓTICA ──────────────────────────────────
-        ─────────────────────────────────────────────────────────── -->
-        <article class="project-card reveal" data-reveal="up">
-          <div class="project-card__header">
-            <span class="project-card__number mono accent">03</span>
-            <div class="project-card__links">
-              <a href="#"
-                 target="_blank" rel="noopener"
-                 aria-label="GitHub ESP32" class="icon-link" title="Ver en GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-card__title">Sistema Domótico con ESP32</h3>
-          <p class="project-card__desc">
-            Control de luces y apertura de puertas mediante un ESP32, con interfaz web local
-            servida desde el microcontrolador. El hardware responde a peticiones HTTP en la
-            red local. Integración real entre firmware embebido y frontend.
-          </p>
-          <div class="project-card__tech">
-            <span>ESP32</span><span>C++</span><span>HTTP Server</span>
-            <span>HTML/CSS/JS</span><span>LAN</span>
-          </div>
+        <article class="glass reveal">
+          <h4>GymConnect</h4>
+          <p>Sistema para gimnasios: registro, clases, pedido de profesor y panel de administración. React, Express y Sequelize.</p>
+          <p class="links"><a href="https://github.com/Lautaro-06/GYMCONNECT" target="_blank" rel="noopener">Código</a></p>
         </article>
-
-        <!-- ── 04 CONTROL REMOTO PC ───────────────────────────────
-             REPO LINK 04: Reemplazá el href="#" con la URL de tu repo.
-             Ejemplo: href="https://github.com/TU_USUARIO/lan-mouse-share"
-        ─────────────────────────────────────────────────────────── -->
-        <article class="project-card reveal" data-reveal="up">
-          <div class="project-card__header">
-            <span class="project-card__number mono accent">04</span>
-            <div class="project-card__links">
-              <a href="#"
-                 target="_blank" rel="noopener"
-                 aria-label="GitHub LAN Control" class="icon-link" title="Ver en GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-card__title">Control Remoto de PC por LAN</h3>
-          <p class="project-card__desc">
-            Herramienta en Python que permite controlar el mouse y el teclado de otra PC en
-            la misma red. El cursor pasa de una pantalla a la otra al llegar al borde, con
-            soporte para clicks y escritura remota vía sockets TCP.
-          </p>
-          <div class="project-card__tech">
-            <span>Python</span><span>Sockets TCP</span><span>PyAutoGUI</span><span>LAN</span>
-          </div>
-        </article>
-
-        <!-- ── 05 ESCÁNER DE RED ──────────────────────────────────
-        ─────────────────────────────────────────────────────────── -->
-        <article class="project-card reveal" data-reveal="up">
-          <div class="project-card__header">
-            <span class="project-card__number mono accent">05</span>
-            <div class="project-card__links">
-              <a href="https://github.com/Lautaro-06/Actividad_14_Escaner_de_Red.git"
-                 target="_blank" rel="noopener"
-                 aria-label="GitHub Network Scanner" class="icon-link" title="Ver en GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-card__title">Escáner de Red</h3>
-          <p class="project-card__desc">
-            Script en Python que escanea un rango de IPs en la red local, detecta dispositivos
-            activos mediante ping, resuelve nombres de host e identifica puertos abiertos.
-            Genera un reporte organizado por estado.
-          </p>
-          <div class="project-card__tech">
-            <span>Python</span><span>Sockets</span><span>subprocess</span><span>Networking</span>
-          </div>
-        </article>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================================================
-       SKILLS
-  ============================================================ -->
-  <section class="skills section" id="skills">
-    <div class="container">
-      <div class="section-label reveal" data-reveal="left">
-        <span class="mono accent">03.</span> Skills
-      </div>
-      <h2 class="section-heading reveal" data-reveal="up">Lo que sé usar.</h2>
-      <div class="skills__groups">
+    <section class="wrap" id="metodo">
+      <h2 class="reveal">Cómo trabajamos en equipo</h2>
+      <ol class="steps">
+        <li class="glass reveal"><h4>Primero se define</h4><p>En Barra escribimos propuesta, casos de uso y presupuesto.</p><a href="https://github.com/Lautaro-06/Barra/tree/main/docs/proyecto" target="_blank" rel="noopener">Ver documentos</a></li>
+        <li class="glass reveal"><h4>Después se prueba</h4><p>Pixie tiene más de 500 pruebas automatizadas en su repositorio.</p><a href="https://github.com/Lautaro-06/Pixie-2.0/tree/main/test" target="_blank" rel="noopener">Ver pruebas</a></li>
+        <li class="glass reveal"><h4>Y se deja explicado</h4><p>Para que quien lo usa no dependa de nosotros.</p><a href="https://github.com/Lautaro-06/Barra/blob/main/docs/manual-de-usuario.md" target="_blank" rel="noopener">Ver un manual</a></li>
+      </ol>
+    </section>
 
-        <div class="skill-group reveal" data-reveal="up">
-          <h3 class="skill-group__title mono">Lenguajes</h3>
-          <div class="skill-list">
-            <div class="skill-item"><span class="skill-bar" data-level="75"></span><span class="skill-name">Python</span><span class="skill-level mono accent">75%</span></div>
-            <div class="skill-item"><span class="skill-bar" data-level="70"></span><span class="skill-name">JavaScript</span><span class="skill-level mono accent">70%</span></div>
-            <div class="skill-item"><span class="skill-bar" data-level="80"></span><span class="skill-name">SQL</span><span class="skill-level mono accent">80%</span></div>
-            <div class="skill-item"><span class="skill-bar" data-level="55"></span><span class="skill-name">Java</span><span class="skill-level mono accent">55%</span></div>
-          </div>
+    <section class="wrap profile" id="perfil">
+      <h2 class="reveal">Perfil</h2>
+      <div class="about glass reveal">
+        <img src="assets/img/lauta.webp" width="340" height="370" alt="Foto de Lautaro">
+        <div>
+          <p>En equipo suelo coordinar y repartir tareas. Me interesa entender la lógica y la arquitectura de lo que construyo.</p>
+          <p>Programo con asistencia de herramientas de IA, como Claude Code.</p>
         </div>
-
-        <div class="skill-group reveal" data-reveal="up">
-          <h3 class="skill-group__title mono">Backend & Bases de datos</h3>
-          <div class="skill-list">
-            <div class="skill-item"><span class="skill-bar" data-level="70"></span><span class="skill-name">Node.js + Express</span><span class="skill-level mono accent">70%</span></div>
-            <div class="skill-item"><span class="skill-bar" data-level="80"></span><span class="skill-name">MySQL</span><span class="skill-level mono accent">80%</span></div>
-            <div class="skill-item"><span class="skill-bar" data-level="60"></span><span class="skill-name">MongoDB</span><span class="skill-level mono accent">60%</span></div>
-            <div class="skill-item"><span class="skill-bar" data-level="65"></span><span class="skill-name">Sequelize / ORM</span><span class="skill-level mono accent">65%</span></div>
-          </div>
-        </div>
-
-        <div class="skill-group reveal" data-reveal="up">
-          <h3 class="skill-group__title mono">Herramientas</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Git</span><span class="skill-tag">GitHub</span>
-            <span class="skill-tag">Postman</span><span class="skill-tag">VS Code</span>
-            <span class="skill-tag">POO</span><span class="skill-tag">REST APIs</span>
-            <span class="skill-tag">JWT</span><span class="skill-tag">Sockets</span>
-            <span class="skill-tag">ESP32</span><span class="skill-tag">Linux</span>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CV
-  ============================================================ -->
-<section class="cv section" id="cv">
-  <div class="container">
-
-    <div class="section-label reveal" data-reveal="left">
-      <span class="mono accent">04.</span> Curriculum Vitae
-    </div>
-
-    <h2 class="section-heading reveal" data-reveal="up">
-      Mi CV.
-    </h2>
-
-    <div class="cv__grid">
-
-      <!-- Vista previa -->
-      <div class="cv__viewer reveal" data-reveal="left">
-
-        <div class="cv__static-preview">
-
-          <img
-            src="./assets/images/cv.png.png"
-            alt="Curriculum Vitae de Lautaro Palombo"
-            id="cvPreviewImg"
-          />
-
-          <div class="cv__preview-overlay">
-
-            <button
-              class="cv__preview-zoom"
-              id="cvZoomBtn">
-
-              Ampliar
-
-            </button>
-
-          </div>
-
-        </div>
-
+      <div class="skills glass reveal">
+        <dl>
+          <dt>Formación</dt><dd>Secundario técnico en computación, ET N° 36 “Alte. Guillermo Brown” (2020 a 2026), con materias pendientes de rendir. Quiero seguir Ciencias de la Computación en la UBA.</dd>
+          <dt>Lenguajes</dt><dd>Python, JavaScript, Java, SQL, C++ para Arduino</dd>
+          <dt>Web y datos</dt><dd>React, Node.js, Express, MySQL, MongoDB, Sequelize</dd>
+          <dt>Hardware y redes</dt><dd>ESP32, Arduino, electrónica básica, redes y servidores</dd>
+          <dt>Idiomas</dt><dd>Español nativo, inglés técnico intermedio</dd>
+        </dl>
       </div>
+    </section>
+  </main>
 
-
-      <!-- Info -->
-      <div class="cv__info reveal" data-reveal="right">
-
-        <h3 class="cv__info-title">
-          Mi perfil profesional
-        </h3>
-
-        <p>
-          Acá podés ver mi CV completo con experiencia,
-          formación técnica, proyectos y tecnologías con las
-          que trabajo actualmente.
-        </p>
-
-        <div class="cv__tips">
-
-          <div class="cv__tip">
-            <span class="cv__tip-icon mono accent">→</span>
-            <span>Formación técnica en computación</span>
-          </div>
-
-          <div class="cv__tip">
-            <span class="cv__tip-icon mono accent">→</span>
-            <span>Desarrollo full stack, hardware y networking</span>
-          </div>
-
-          <div class="cv__tip">
-            <span class="cv__tip-icon mono accent">→</span>
-            <span>Proyectos reales en constante evolución</span>
-          </div>
-
-        </div>
-
-        <a
-          href="https://github.com/TU_USUARIO"
-          target="_blank"
-          rel="noopener"
-          class="btn btn--primary cv__github-btn">
-
-          Ver mis repositorios
-
-        </a>
-
+  <footer id="contacto">
+    <div class="wrap glass reveal">
+      <h2>Contame qué necesitás resolver.</h2>
+      <p>Con una descripción corta del problema alcanza para empezar a charlar.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:lautaro.palomboet36@gmail.com?subject=Contacto%20desde%20tu%20portafolio">Escribirme</a>
+        <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=lautaro.palomboet36@gmail.com&su=Contacto%20desde%20tu%20portafolio" target="_blank" rel="noopener">Abrir en Gmail</a>
+        <button type="button" class="btn" id="copy">Copiar mi mail</button>
+        <a class="btn" href="https://github.com/Lautaro-06" target="_blank" rel="noopener">GitHub</a>
       </div>
-
-    </div>
-
-  </div>
-</section>
-
-  <!-- ============================================================
-       CONTACT
-  ============================================================ -->
-  <section class="contact section" id="contact">
-    <div class="container">
-      <div class="section-label reveal" data-reveal="left">
-        <span class="mono accent">05.</span> Contact
-      </div>
-      <h2 class="section-heading reveal" data-reveal="up">Hablemos.</h2>
-      <div class="contact__grid">
-
-        <div class="contact__left reveal" data-reveal="left">
-          <p>Si tenés un proyecto, una propuesta o querés hablar de código, escribime. Reviso todos los mensajes y respondo lo antes posible.</p>
-          <div class="contact__socials">
-            <!--
-              LINK GITHUB en Contact
-              Reemplazá TU_USUARIO con tu usuario real.
-            -->
-            <a href="https://github.com/TU_USUARIO"
-               target="_blank" rel="noopener" class="social-link">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <!--
-              LINK LINKEDIN
-              Reemplazá TU_USUARIO con tu usuario de LinkedIn.
-              Ejemplo: href="https://linkedin.com/in/lautaro-dev"
-            -->
-            <a href="https://linkedin.com/in/TU_USUARIO"
-               target="_blank" rel="noopener" class="social-link">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-          </div>
-        </div>
-
-        <form class="contact__form reveal" data-reveal="right" id="contactForm" novalidate>
-          <div class="form-group">
-            <label for="name" class="mono">Nombre</label>
-            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="off" />
-            <span class="form-error" id="nameError"></span>
-          </div>
-          <div class="form-group">
-            <label for="email" class="mono">Email</label>
-            <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="off" />
-            <span class="form-error" id="emailError"></span>
-          </div>
-          <div class="form-group">
-            <label for="message" class="mono">Mensaje</label>
-            <textarea id="message" name="message" rows="5" placeholder="¿De qué se trata?"></textarea>
-            <span class="form-error" id="messageError"></span>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">Enviar mensaje</button>
-          <div class="form-success" id="formSuccess">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            Mensaje enviado. Te respondo pronto.
-          </div>
-        </form>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="footer">
-    <div class="container">
-      <p class="mono">Diseñado y programado por <span class="accent">Lautaro</span> — <span id="footerYear"></span></p>
-      <p class="mono footer__small">Protoboard animation — designed and integrated with AI-assisted development.</p>
+      <p class="mail"><span id="mailText">lautaro.palomboet36@gmail.com</span></p>
+      <p class="note" id="copied" role="status">Si no se abre tu app de mail, usá Gmail o copiá la dirección.</p>
     </div>
   </footer>
+  <aside class="buddy" id="buddy" aria-label="Pixie, acompañante">
+    <p class="bubble glass" id="bubble"></p>
+    <button type="button" class="face glass" id="face" aria-label="Saludar a Pixie"><canvas width="64" height="32"></canvas></button>
+    <button type="button" class="hide" id="hideBuddy" aria-label="Esconder a Pixie">×</button>
+  </aside>
 
+  <script src="pixie-face.js"></script>
+  <script src="house.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
